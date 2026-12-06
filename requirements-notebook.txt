@@ -1,0 +1,25 @@
+# Librerías del TP Integrador (Python 3.11.9)
+# Instalación: pip install -r requirements-notebook.txt
+
+numpy==1.26.2
+pandas==1.5.3
+jinja2==3.1.6
+matplotlib==3.11.2
+seaborn==0.13.2
+scikit-learn==1.5.1
+scikit-optimize==0.10.2
+mlflow==3.18.0
+ipykernel==7.4.0
+
+# Análisis de errores (tablero y árbol de errores)
+raiwidgets==0.36.0
+erroranalysis==0.6.0
+lightgbm==4.6.0    # la 4.7.0 falla en Windows con estas versiones de numpy y pandas
+
+# App (despliegue)
+streamlit==1.68.0
+pyarrow==24.0.0    # la 26.0.1 necesita numpy 2
+cloudpickle==3.1.2
+
+# Interpretación
+shap==0.48.0
