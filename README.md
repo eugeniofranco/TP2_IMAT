@@ -1,9 +1,8 @@
 # Predicción de clientes morosos de tarjetas de crédito
 
-Trabajo Práctico Integrador (2026) de **Implementación de modelos de aprendizaje automático**
-(Maestría en Métodos Cuantitativos para la Gestión y Análisis de Datos en Organizaciones, UBA).
+**Implementación de modelos de aprendizaje automático**
 
-Integrantes: Carranza, Sofia · Cubas, Cecilia · Franco, Eugenio.
+Integrantes: Carranza, Sofia. Cubas, Cecilia. Franco, Eugenio.
 
 El modelo estima la probabilidad de que un cliente de tarjeta de crédito no pague el mes siguiente
 y lo marca como **moroso** si esa probabilidad es del 30 % o más.
@@ -14,18 +13,17 @@ y lo marca como **moroso** si esa probabilidad es del 30 % o más.
 
 ## Contenido del repositorio
 
-| Archivo o carpeta | Qué es |
-|---|---|
+| Que es cada archivo |
 | `TPII_Default_Tarjetas.ipynb` | Notebook con todas las etapas: problema, preparación, modelado, despliegue, monitoreo e interpretación |
-| `preparacion.py` | Limpieza, atributos nuevos y pipeline de preparación (lo genera el notebook) |
+| `preparacion.py` | Limpieza, atributos nuevos y pipeline de preparación |
 | `modelo/` | Modelo publicado: `modelo.pkl` (pipeline completo), `metadata.json` (versión, umbral, columnas y métricas) y la copia de `preparacion.py` con la que se entrenó |
 | `servicio.py` | Carga el modelo, controla los datos, predice y escribe la bitácora |
 | `app.py` | App de Streamlit para predecir un cliente o un archivo de clientes |
 | `exportar_modelo.py` | Copia una versión del registro de MLflow a `modelo/` |
-| `bitacora/bitacora_predicciones.csv` | Bitácora de predicciones (contiene el lote de producción) |
+| `bitacora/bitacora_predicciones.csv` | Bitácora de predicciones (contiene el lote de producción) y las predicciones que se hagan en la app |
 | `data/credit/UCI_Credit_Card.csv` | Datos originales |
-| `data/lote_produccion.csv` | Lote de producción (4.500 clientes), sirve para probar la carga de archivos en la app |
-| `requirements.txt` | Librerías de la app |
+| `data/lote_produccion.csv` | Lote de producción (4.500 clientes separados al principio del trabajo), sirve para probar la carga de archivos en la app |
+| `requirements.txt` | Librerías utilizadas para la app |
 | `requirements-notebook.txt` | Librerías del notebook |
 
 ## Instalación
@@ -50,9 +48,9 @@ python -m venv .venv
 Abrir `TPII_Default_Tarjetas.ipynb` con el entorno de `requirements-notebook.txt` y ejecutar las celdas en orden.
 
 - Lee los datos de `data/credit/UCI_Credit_Card.csv`.
-- La Parte 3 hace la búsqueda de hiperparámetros y tarda más de una hora.
+- La Parte 3 hace la búsqueda bayesiana de hiperparámetros.
 - Los experimentos se guardan con MLflow en `mlflow.db` y `mlruns/`, que se crean al ejecutar la Parte 3
-  (no se suben al repositorio). Para verlos: `mlflow ui --backend-store-uri sqlite:///mlflow.db`.
+  (no se suben al repositorio). 
 - La Parte 3 registra el modelo final en MLflow como `TPI-moroso-o-cumplidor`.
 
 ### 2. Exportar el modelo
@@ -85,6 +83,6 @@ comparan el desempeño con la evaluación offline, calculan el PSI y explican la
 
 ## Publicación de la app
 
-La app se publica en [Streamlit Community Cloud](https://streamlit.io/cloud) desde este repositorio,
+La app se publica en (https://streamlit.io/cloud) desde este repositorio,
 con `app.py` como archivo principal y Python 3.11 (en *Advanced settings*). En la app publicada,
 la bitácora se reinicia cada vez que la app se reinicia.
