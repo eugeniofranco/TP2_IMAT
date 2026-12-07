@@ -33,6 +33,8 @@ y lo marca como **moroso** si esa probabilidad es del 30 % o más.
 Se usó **Python 3.11.9**. Desde la carpeta del repositorio:
 
 ```bash
+git clone https://github.com/eugeniofranco/TP2_IMAT.git
+cd TP2_IMAT
 python -m venv .venv
 .venv\Scripts\activate          # en Windows
 # source .venv/bin/activate     # en Linux o Mac
