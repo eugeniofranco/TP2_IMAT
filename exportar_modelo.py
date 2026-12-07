@@ -1,6 +1,6 @@
 """Exporta una versión del modelo registrado en MLflow a la carpeta "modelo/", para usarla en la app.
 
-Uso: python exportar_modelo.py [versión]     (por defecto, la versión 1)
+Usamos python exportar_modelo.py (versión) 
 """
 import json
 import logging
