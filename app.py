@@ -1,4 +1,4 @@
-"""App para predecir clientes morosos. Ejecutar con: streamlit run app.py"""
+"""App para predecir clientes morosos"""
 import time
 
 import pandas as pd
