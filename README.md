@@ -8,7 +8,7 @@ Integrantes: Carranza, Sofia · Cubas, Cecilia · Franco, Eugenio.
 El modelo estima la probabilidad de que un cliente de tarjeta de crédito no pague el mes siguiente
 y lo marca como **moroso** si esa probabilidad es del 30 % o más.
 
-- App publicada: <https://tp2imat-g5rhbmlegtkpzvw8dzjyut.streamlit.app/>
+- App publicada: <https://tp2imat-jhvpeddb9d6szvvct645fb.streamlit.app/>
 - Datos: [Default of Credit Card Clients](https://www.kaggle.com/datasets/uciml/default-of-credit-card-clients-dataset)
   (Kaggle; originalmente en el [UCI Machine Learning Repository](https://archive.ics.uci.edu/dataset/350/default+of+credit+card+clients)).
 
