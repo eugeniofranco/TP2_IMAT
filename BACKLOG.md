@@ -22,7 +22,7 @@ Se trabajó con **Scrum**: sprints cortos de alrededor de una semana, cada uno c
 - [x] Elección definitiva y comprobación en el hold-out con IC
 - [x] Paquete MLflow con versión + `config_modelo.json`
 - [x] `predecir_lote.py`, `app.py` y bitácora
-- [x] Publicar la app en Streamlit Community Cloud (<https://tpii-default-tarjetas.streamlit.app/>)
+- [x] Publicar la app en Streamlit Community Cloud (<https://tp2imat-jhvpeddb9d6szvvct645fb.streamlit.app/>)
 - [x] Monitoreo: evaluación en línea, desvíos, escenario simulado, criterio de reentrenamiento
 - [x] Interpretación: permutación, SHAP y tres casos individuales
 
