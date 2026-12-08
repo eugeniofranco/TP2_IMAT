@@ -1,20 +1,18 @@
 # Predicción de clientes morosos de tarjetas de crédito
 
-Trabajo Práctico Integrador (2026) de **Implementación de modelos de aprendizaje automático**
-(Maestría en Métodos Cuantitativos para la Gestión y Análisis de Datos en Organizaciones, UBA).
+**Implementación de modelos de aprendizaje automático**
 
-Integrantes: Carranza, Sofia · Cubas, Cecilia · Franco, Eugenio.
+Integrantes: Carranza, Sofia. Cubas, Cecilia. Franco, Eugenio.
 
 El modelo (Random Forest) estima la probabilidad de que un cliente de tarjeta de crédito no pague el mes siguiente
 y lo marca como **moroso** si esa probabilidad es del 30 % o más.
 
 - App publicada: <https://tp2imat-jhvpeddb9d6szvvct645fb.streamlit.app/>
-- Datos: [Default of Credit Card Clients](https://www.kaggle.com/datasets/uciml/default-of-credit-card-clients-dataset)
-  (Kaggle; originalmente en el [UCI Machine Learning Repository](https://archive.ics.uci.edu/dataset/350/default+of+credit+card+clients)).
+- Datos: Default of Credit Card Clients (https://www.kaggle.com/datasets/uciml/default-of-credit-card-clients-dataset)
 
 ## Contenido del repositorio
 
-| Archivo o carpeta | Qué es |
+| Archivo o carpeta | Qué es cada archivo |
 |---|---|
 | `TPII-IMPLEMENTACION.ipynb` | Notebook con todas las etapas: problema, preparación, modelado, despliegue, monitoreo e interpretación |
 | `preparacion.py` | Limpieza, atributos nuevos y pipeline de preparación |
@@ -55,9 +53,8 @@ Abrir `TPII-IMPLEMENTACION.ipynb` y ejecutar las celdas en orden. Funciona en lo
 (en Colab guarda los archivos en la carpeta `TPI_Default_Tarjetas` de Google Drive).
 
 - Lee los datos de `data/credit/UCI_Credit_Card.csv`.
-- La búsqueda de hiperparámetros de la Parte 3 es la parte más lenta.
+- La Parte 3 hace la búsqueda bayesiana de hiperparámetros.
 - Los experimentos se guardan con MLflow en `mlflow.db` y `mlruns/` (no se suben al repositorio).
-  Para verlos: `mlflow ui --backend-store-uri sqlite:///mlflow.db`.
 
 ### 2. Predicción por lotes
 
@@ -83,6 +80,6 @@ un resumen de la entrada, la probabilidad, la clase y el tiempo de ejecución.
 
 ## Publicación de la app
 
-La app se publica en [Streamlit Community Cloud](https://streamlit.io/cloud) desde este repositorio,
+La app se publica en Streamlit Community Cloud (https://streamlit.io/cloud) desde este repositorio,
 con `app.py` como archivo principal y **Python 3.13** (en *Advanced settings*). En la app publicada,
 la bitácora se reinicia cada vez que la app se reinicia.
