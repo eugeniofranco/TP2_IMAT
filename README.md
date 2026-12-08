@@ -81,5 +81,5 @@ un resumen de la entrada, la probabilidad, la clase y el tiempo de ejecución.
 ## Publicación de la app
 
 La app se publica en Streamlit Community Cloud (https://streamlit.io/cloud) desde este repositorio,
-con `app.py` como archivo principal y **Python 3.13** (en *Advanced settings*). En la app publicada,
+con `app.py` como archivo principal y **Python 3.13**. En la app publicada,
 la bitácora se reinicia cada vez que la app se reinicia.
