@@ -5,7 +5,7 @@ Trabajo Práctico Integrador (2026) de **Implementación de modelos de aprendiza
 
 Integrantes: Carranza, Sofia · Cubas, Cecilia · Franco, Eugenio.
 
-El modelo estima la probabilidad de que un cliente de tarjeta de crédito no pague el mes siguiente
+El modelo (Random Forest) estima la probabilidad de que un cliente de tarjeta de crédito no pague el mes siguiente
 y lo marca como **moroso** si esa probabilidad es del 30 % o más.
 
 - App publicada: <https://tp2imat-jhvpeddb9d6szvvct645fb.streamlit.app/>
@@ -16,21 +16,25 @@ y lo marca como **moroso** si esa probabilidad es del 30 % o más.
 
 | Archivo o carpeta | Qué es |
 |---|---|
-| `TPII_Default_Tarjetas.ipynb` | Notebook con todas las etapas: problema, preparación, modelado, despliegue, monitoreo e interpretación |
-| `preparacion.py` | Limpieza, atributos nuevos y pipeline de preparación (lo genera el notebook) |
-| `modelo/` | Modelo publicado: `modelo.pkl` (pipeline completo), `metadata.json` (versión, umbral, columnas y métricas) y la copia de `preparacion.py` con la que se entrenó |
-| `servicio.py` | Carga el modelo, controla los datos, predice y escribe la bitácora |
+| `TPII-IMPLEMENTACION.ipynb` | Notebook con todas las etapas: problema, preparación, modelado, despliegue, monitoreo e interpretación |
+| `preparacion.py` | Limpieza, atributos nuevos y pipeline de preparación |
+| `modelo/` | Modelo publicado en formato MLflow (pipeline completo guardado con skops) |
+| `config_modelo.json` | Versión, umbral, columnas de entrada, métricas del hold-out y rangos de entrenamiento |
+| `predecir_lote.py` | Despliegue por lotes: lee un CSV de clientes y escribe probabilidad, clase y orden de contacto |
 | `app.py` | App de Streamlit para predecir un cliente o un archivo de clientes |
-| `exportar_modelo.py` | Copia una versión del registro de MLflow a `modelo/` |
-| `bitacora/bitacora_predicciones.csv` | Bitácora de predicciones (contiene el lote de producción) |
+| `bitacora.py` | Registra cada predicción en la bitácora |
+| `bitacora/bitacora_lotes.csv` | Bitácora del lote de producción |
+| `datos_produccion/` | Lote de producción sin etiqueta (`clientes_produccion.csv`) y sus etiquetas reales (`etiquetas_produccion.csv`) |
+| `predicciones_produccion.csv` | Predicciones del lote de producción |
 | `data/credit/UCI_Credit_Card.csv` | Datos originales |
-| `data/lote_produccion.csv` | Lote de producción (4.500 clientes), sirve para probar la carga de archivos en la app |
-| `requirements.txt` | Librerías de la app |
+| `requirements.txt` | Librerías del modelo y la app |
 | `requirements-notebook.txt` | Librerías del notebook |
+
+Los archivos `.py`, el modelo, `config_modelo.json`, la bitácora y los datos de producción los genera el notebook.
 
 ## Instalación
 
-Se usó **Python 3.11.9**. Desde la carpeta del repositorio:
+Se usó **Python 3.13**. Desde una terminal:
 
 ```bash
 git clone https://github.com/eugeniofranco/TP2_IMAT.git
@@ -40,29 +44,29 @@ python -m venv .venv
 # source .venv/bin/activate     # en Linux o Mac
 ```
 
-- Solo la app: `pip install -r requirements.txt`
-- Notebook y app: `pip install -r requirements-notebook.txt`
+- Solo el modelo y la app: `pip install -r requirements.txt`
+- Notebook, modelo y app: `pip install -r requirements-notebook.txt`
 
 ## Cómo ejecutar cada parte
 
 ### 1. Notebook
 
-Abrir `TPII_Default_Tarjetas.ipynb` con el entorno de `requirements-notebook.txt` y ejecutar las celdas en orden.
+Abrir `TPII-IMPLEMENTACION.ipynb` y ejecutar las celdas en orden. Funciona en local o en Google Colab
+(en Colab guarda los archivos en la carpeta `TPI_Default_Tarjetas` de Google Drive).
 
 - Lee los datos de `data/credit/UCI_Credit_Card.csv`.
-- La Parte 3 hace la búsqueda de hiperparámetros y tarda más de una hora.
-- Los experimentos se guardan con MLflow en `mlflow.db` y `mlruns/`, que se crean al ejecutar la Parte 3
-  (no se suben al repositorio). Para verlos: `mlflow ui --backend-store-uri sqlite:///mlflow.db`.
-- La Parte 3 registra el modelo final en MLflow como `TPI-moroso-o-cumplidor`.
+- La búsqueda de hiperparámetros de la Parte 3 es la parte más lenta.
+- Los experimentos se guardan con MLflow en `mlflow.db` y `mlruns/` (no se suben al repositorio).
+  Para verlos: `mlflow ui --backend-store-uri sqlite:///mlflow.db`.
 
-### 2. Exportar el modelo
+### 2. Predicción por lotes
 
 ```bash
-python exportar_modelo.py 1
+python predecir_lote.py --entrada datos_produccion/clientes_produccion.csv --salida predicciones.csv
 ```
 
-Copia la versión indicada del registro de MLflow a `modelo/`. Solo hace falta si se vuelve a entrenar:
-el repositorio ya incluye la versión 1.
+El CSV debe tener las columnas del dataset original (el `ID` es opcional). Cada cliente se registra
+en `bitacora/bitacora_lotes.csv`.
 
 ### 3. App
 
@@ -71,20 +75,14 @@ streamlit run app.py
 ```
 
 - **Un cliente:** formulario con los datos de un cliente; devuelve la probabilidad y la clase.
-- **Archivo de clientes:** carga un CSV con las columnas del dataset original (por ejemplo, `data/lote_produccion.csv`)
-  y devuelve los morosos ordenados para contactar.
-- **Bitácora:** últimas predicciones registradas.
+- **Lote (CSV):** carga un CSV con las columnas del dataset original (por ejemplo,
+  `datos_produccion/clientes_produccion.csv`) y devuelve los clientes ordenados por probabilidad.
 
-Cada predicción se registra en `bitacora/bitacora_predicciones.csv` con la fecha y hora, la versión del modelo,
-un resumen de los datos, la probabilidad, la clase y el tiempo de ejecución.
-
-### 4. Monitoreo
-
-Las Partes 4 a 6 del notebook cargan el modelo de `modelo/`, pasan el lote de producción por `servicio.py`,
-comparan el desempeño con la evaluación offline, calculan el PSI y explican las predicciones con SHAP.
+Cada predicción se registra en `bitacora/bitacora_app.csv` con la fecha y hora, la versión del modelo,
+un resumen de la entrada, la probabilidad, la clase y el tiempo de ejecución.
 
 ## Publicación de la app
 
 La app se publica en [Streamlit Community Cloud](https://streamlit.io/cloud) desde este repositorio,
-con `app.py` como archivo principal y Python 3.11 (en *Advanced settings*). En la app publicada,
+con `app.py` como archivo principal y **Python 3.13** (en *Advanced settings*). En la app publicada,
 la bitácora se reinicia cada vez que la app se reinicia.

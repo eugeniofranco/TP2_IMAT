@@ -4,25 +4,28 @@
 !/README.md
 !/requirements.txt
 !/requirements-notebook.txt
-!/TPII_Default_Tarjetas.ipynb
+!/TPII-IMPLEMENTACION.ipynb
 !/preparacion.py
-!/servicio.py
+!/bitacora.py
+!/predecir_lote.py
 !/app.py
-!/exportar_modelo.py
+!/config_modelo.json
+!/predicciones_produccion.csv
 
 !/modelo/
-/modelo/*
-!/modelo/modelo.pkl
-!/modelo/metadata.json
-!/modelo/preparacion.py
+/modelo/**/__pycache__/
+
+!/datos_produccion/
+/datos_produccion/*
+!/datos_produccion/clientes_produccion.csv
+!/datos_produccion/etiquetas_produccion.csv
 
 !/data/
 /data/*
-!/data/lote_produccion.csv
 !/data/credit/
 /data/credit/*
 !/data/credit/UCI_Credit_Card.csv
 
 !/bitacora/
 /bitacora/*
-!/bitacora/bitacora_predicciones.csv
+!/bitacora/bitacora_lotes.csv
